@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreshCart | Online Grocery Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">GROCI<span>FY</span></div>
+  <div class="search-wrap"><input id="searchInput" placeholder="Search for groceries..."><button onclick="searchProducts()">Search</button></div>
+  <button class="cart-btn" onclick="openCart()">🛒 Cart <b id="cartCount">0</b></button>
+</header>
+
+<nav class="nav">
+  <a href="#home">Home</a>
+  <a href="#categories">Categories</a>
+  <a href="#products">Products</a>
+  <a href="#deals">Deals</a>
+  <a href="#contact">Contacts</a>
+  <button onclick="showLogin()">Login</button>
+</nav>
+
+<main>
+<section id="home" class="hero">
+  <div><p class="eyebrow">FRESH • FAST • AFFORDABLE</p><h1>Fresh groceries,<br><span>delivered to you.</span></h1>
+  <p>Shop fruits, vegetables, dairy, bakery and everyday essentials from the comfort of your home.</p>
+  <a class="primary" href="#products">Shop Now →</a></div>
+  <div class="hero-art">🥬<span>🍎</span><span>🥛</span><span>🥖</span></div>
+</section>
+
+<section id="categories" class="section"><div class="section-head"><div><p class="eyebrow">SHOP BY</p><h2>Popular Categories</h2></div></div>
+<div class="categories">
+  <button onclick="filterCategory('Fruits')">🍎<strong>Fruits</strong><small>Fresh & juicy</small></button>
+  <button onclick="filterCategory('Vegetables')">🥦<strong>Vegetables</strong><small>Farm fresh</small></button>
+  <button onclick="filterCategory('Dairy')">🥛<strong>Dairy</strong><small>Milk & more</small></button>
+  <button onclick="filterCategory('Bakery')">🥖<strong>Bakery</strong><small>Daily baked</small></button>
+  <button onclick="filterCategory('Beverages')">🧃<strong>Beverages</strong><small>Refreshing</small></button>
+  <button onclick="filterCategory('Pantry')">🛒<strong>Pantry</strong><small>Daily essentials</small></button>
+</div></section>
+
+<section id="deals" class="deal">
+  <div>
+    <p class="eyebrow">TODAY'S OFFER</p>
+    <h2>Get 20% OFF</h2>
+    <p>On your first grocery order. Use code <b>Groci3</b></p></div>
+    <button onclick="applyCoupon()">Apply Coupon</button>
+  </section>
+
+<section id="products" class="section">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">OUR SELECTION</p>
+      <h2>Fresh Products</h2>
+    </div>
+    <select id="sortSelect" onchange="renderProducts()">
+      <option value="default">Sort: Featured</option>
+      <option value="low">Price: Low to High</option>
+      <option value="high">Price: High to Low</option>
+    </select>
+  </div>
+
+<div id="productsGrid" class="products">
+
+</div>
+</section>
+</main>
+
+<div id="cartModal" class="modal">
+  <div class="modal-card">
+    <button class="close" onclick="closeCart()">×</button>
+    <h2>Your Cart</h2>
+    <div id="cartItems"></div>
+    <div class="cart-total"><span>Total</span>
+      <strong id="cartTotal">Rs. 0</strong>
+    </div>
+    <button class="primary full" onclick="checkout()">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- Login model -->
+<div id="loginModal" class="modal">
+  <div class="modal-card small">
+    <button class="close" onclick="closeLogin()">×</button>
+      <h2>Welcome back</h2>
+      <p>Login to your Grocify account.</p>
+      <input class="form-input" placeholder="Email">
+      <input class="form-input" type="password" placeholder="Password">
+      <button class="primary full" onclick="login()">Login</button>
+      <p class="muted">Any email/password works.</p>
+    </div>
+  </div>
+
+  <!-- fOOTER -->
+
+<footer>
+  <div class="brand">GROCI<span>FY</span></div>
+  <p>Fresh Groceries. Healthy Living.
+At Grocify, we bring fresh, quality groceries to your doorstep. <br>
+Eat fresh, choose healthy, and live better every day. <br>
+Grocify — Your everyday grocery partner</p><p>© 2026 Grocify. All rights reserved.</p>
+<p>Developed By Syed Shahabud Din</p>
+    <!-- contact -->
+     <Div>
+<h3 id="contact" style="color: rgb(252, 248, 248); font-family: Arial, Helvetica, sans-serif;">Contact Info</h3>
+  Phone <span>☎</span>   = 03305283267
+</Div>
+
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
